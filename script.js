@@ -1,10 +1,46 @@
 /* =========================================================
    PONOROGO HEBAT — script.js
-   Menu hamburger, header scroll, reveal, counter, filter, playlist
+   Mode gelap/terang, menu hamburger, header scroll, reveal, counter, filter, playlist
    ========================================================= */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ---------- Mode gelap / terang ----------
+     Tema awal sudah dipasang oleh skrip kecil di <head> (anti-kedip).
+     Di sini hanya mengatur tombol, penyimpanan pilihan, dan sinkronisasi. */
+  const root = document.documentElement;
+  const themeBtn = $('#themeToggle');
+  const KEY = 'theme';
+  const readSaved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const applyTheme = (t) => {
+    root.setAttribute('data-theme', t);
+    if (themeBtn) {
+      const light = t === 'light';
+      themeBtn.setAttribute('aria-pressed', String(light));
+      themeBtn.setAttribute('aria-label', light ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
+      themeBtn.title = light ? 'Mode gelap' : 'Mode terang';
+    }
+  };
+  applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.classList.add('theme-anim');
+      applyTheme(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      setTimeout(() => root.classList.remove('theme-anim'), 450);
+    });
+  }
+  // Ikuti pengaturan sistem selama pengguna belum memilih sendiri
+  const mq = matchMedia('(prefers-color-scheme: light)');
+  const onSystem = (e) => { if (!readSaved()) applyTheme(e.matches ? 'light' : 'dark'); };
+  mq.addEventListener ? mq.addEventListener('change', onSystem) : mq.addListener(onSystem);
+  // Sinkron antar tab
+  addEventListener('storage', (e) => {
+    if (e.key === KEY && (e.newValue === 'light' || e.newValue === 'dark')) applyTheme(e.newValue);
+  });
 
   /* ---------- Hamburger menu ---------- */
   const header = $('#header');
@@ -96,4 +132,31 @@
     });
     bar.addEventListener('animationend', () => { if (!t.dataset.audio) t.classList.remove('playing'); });
   });
+
+  /* ---------- Musik video tarian ---------- */
+  const musicToggle = $('#musicToggle');
+  const reogMusic = $('#reogMusic');
+  const musicText = $('#musicText');
+
+  if (musicToggle && reogMusic) {
+    reogMusic.pause();
+    reogMusic.volume = 0.6;
+
+    musicToggle.addEventListener('click', () => {
+      if (reogMusic.paused) {
+        reogMusic.play().then(() => {
+          musicToggle.classList.add('active');
+          musicToggle.setAttribute('aria-pressed', 'true');
+          musicToggle.setAttribute('aria-label', 'Matikan lagu Reog');
+          musicText.textContent = 'Musik: On';
+        }).catch(() => {});
+      } else {
+        reogMusic.pause();
+        musicToggle.classList.remove('active');
+        musicToggle.setAttribute('aria-pressed', 'false');
+        musicToggle.setAttribute('aria-label', 'Nyalakan lagu Reog');
+        musicText.textContent = 'Musik: Off';
+      }
+    });
+  }
 })();

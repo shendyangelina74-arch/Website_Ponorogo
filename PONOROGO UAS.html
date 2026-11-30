@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -9,7 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -22,11 +33,15 @@
     </button>
     <nav class="menu" id="menu" aria-label="Menu utama">
       <a href="index.html" class="active">Ponorogo Hebat</a>
-      <a href="about.html">Makanan Khas</a>
-      <a href="projects.html">Tarian Daerah</a>
-      <a href="skills.html">Lagu Daerah</a>
-      <a href="contact.html">Tempat Wisata</a>
+      <a href="makanan_khas.html">Makanan Khas</a>
+      <a href="tarian_daerah.html">Tarian Daerah</a>
+      <a href="lagu_daerah.html">Lagu Daerah</a>
+      <a href="tempat_wisata.html">Tempat Wisata</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema" aria-pressed="false" title="Ganti tema">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
 </header>
 
@@ -39,10 +54,10 @@
       <h1 class="reveal d1">Ponorogo <em>Hebat</em></h1>
       <p class="lead reveal d2">Tanah kelahiran Reog yang gagah, kuliner yang menggugah selera, dan alam yang menenangkan. Mari kenali budaya Ponorogo dari dekat.</p>
       <div class="hero-cta reveal d3">
-        <a href="projects.html" class="btn btn-primary">Lihat Tarian Reog
+        <a href="tarian_daerah.html" class="btn btn-primary">Lihat Tarian Reog
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="contact.html" class="btn btn-ghost">Jelajahi Wisata</a>
+        <a href="tempat_wisata.html" class="btn btn-ghost">Jelajahi Wisata</a>
       </div>
       <div class="hero-meta reveal d3">
         <div><b>21</b><span>Kecamatan</span></div>
@@ -53,9 +68,9 @@
 
     <div class="collage reveal d2">
       <!-- GANTI FOTO: ganti src dengan foto asli (mis. assets/img/reog-1.jpg) -->
-      <div class="c c1 float"><img src="https://placehold.co/640x800/12544F/F3EEE3?text=Foto+Reog+Ponorogo" alt="Pertunjukan Reog Ponorogo"></div>
-      <div class="c c2"><img src="https://placehold.co/400x400/750E21/F3EEE3?text=Dadak+Merak" alt="Dadak Merak"></div>
-      <div class="c c3"><img src="https://placehold.co/460x260/1B7A72/F3EEE3?text=Telaga+Ngebel" alt="Telaga Ngebel"></div>
+      <div class="c c1 float"><img src="https://tse1.mm.bing.net/th/id/OIP.Mjc4W8hVsFg4OQGiDPf9QQHaD9?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pertunjukan Reog Ponorogo"></div>
+      <div class="c c2"><img src="https://tse2.mm.bing.net/th/id/OIP.ZnPn01vL8TM5Kd757beyQgHaEL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dadak Merak"></div>
+      <div class="c c3"><img src="https://cdn-1.timesmedia.co.id/images/2024/04/17/Wisata-Telaga-Ngebel-Ponorogo.jpg" alt="Telaga Ngebel"></div>
       <div class="badge"><div><b>2024</b>Reog di UNESCO</div></div>
     </div>
   </div>
@@ -73,7 +88,7 @@
 <section class="light">
   <div class="container intro-grid">
     <div class="intro-img reveal">
-      <div class="img-main"><img src="https://placehold.co/640x800/12544F/F3EEE3?text=Alun-Alun+Ponorogo" alt="Alun-alun Ponorogo"></div>
+      <div class="img-main"><img src="https://salsawisata.com/wp-content/uploads/2023/06/alun-alun-ponorogo-jawa-timur.jpg" alt="Alun-alun Ponorogo"></div>
       <div class="img-sub"><img src="https://placehold.co/400x400/750E21/F3EEE3?text=Warok" alt="Warok Ponorogo"></div>
     </div>
     <div class="intro-text">
@@ -100,25 +115,25 @@
     </div>
 
     <div class="bento">
-      <a href="about.html" class="tile t1 reveal">
-        <img src="https://placehold.co/900x700/12544F/F3EEE3?text=Makanan+Khas" alt="Makanan khas Ponorogo">
+      <a href="makanan_khas.html" class="tile t1 reveal">
+        <img src="" alt="Makanan khas Ponorogo">
         <span class="no">01</span>
         <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div><h3>Makanan Khas</h3><p>Sate, dawet, pecel, dan jajanan yang bikin kangen kampung halaman.</p></div>
       </a>
-      <a href="projects.html" class="tile t2 reveal d1">
+      <a href="tarian_daerah.html" class="tile t2 reveal d1">
         <img src="https://placehold.co/700x500/750E21/F3EEE3?text=Tarian+Daerah" alt="Tarian daerah Ponorogo">
         <span class="no">02</span>
         <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div><h3>Tarian Daerah</h3><p>Reog, Jathilan, dan tokoh-tokoh gagahnya.</p></div>
       </a>
-      <a href="skills.html" class="tile t3 reveal d2">
+      <a href="lagu_daerah.html" class="tile t3 reveal d2">
         <img src="https://placehold.co/700x500/1B7A72/F3EEE3?text=Lagu+Daerah" alt="Lagu daerah Ponorogo">
         <span class="no">03</span>
         <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         <div><h3>Lagu Daerah</h3><p>Gending dan tembang pengiring tradisi.</p></div>
       </a>
-      <a href="contact.html" class="tile t4 reveal">
+      <a href="tempat_wisata.html" class="tile t4 reveal">
         <img src="https://placehold.co/1400x500/091413/F3EEE3?text=Tempat+Wisata" alt="Tempat wisata Ponorogo">
         <span class="no">04</span>
         <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -132,7 +147,7 @@
 <section class="maroon">
   <div class="container split">
     <div class="ring-img reveal">
-      <div class="in-img"><img src="https://placehold.co/700x700/091413/F3EEE3?text=Singo+Barong" alt="Singo Barong"></div>
+      <div class="in-img"><img src="https://i.pinimg.com/236x/69/8c/2b/698c2b92e5926b2fd59346141075d63b--tarian-paradise-island.jpg" alt="Singo Barong"></div>
       <span class="dot a"></span><span class="dot b"></span>
     </div>
     <div>
@@ -145,7 +160,7 @@
         <div class="char"><b>Jathil</b><span>Penari kuda lumping yang lincah</span></div>
         <div class="char"><b>Bujang Ganong</b><span>Patih jenaka dan atraktif</span></div>
       </div>
-      <p class="reveal d3" style="margin-top:2rem"><a href="projects.html" class="btn btn-ghost">Selengkapnya tentang tarian
+      <p class="reveal d3" style="margin-top:2rem"><a href="tarian_daerah.html" class="btn btn-ghost">Selengkapnya tentang tarian
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
   </div>
@@ -175,8 +190,8 @@
     <h2 class="reveal d1">Lestarikan, banggakan, dan <span class="accent">kenalkan</span> budaya kita</h2>
     <p class="lead reveal d2">Mulai dari satu piring sate, satu gerakan tari, atau satu kunjungan ke telaga.</p>
     <div class="reveal d3" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
-      <a href="about.html" class="btn btn-primary">Cicipi Kulinernya</a>
-      <a href="contact.html" class="btn btn-ghost">Rencanakan Kunjungan</a>
+      <a href="makanan_khas.html" class="btn btn-primary">Cicipi Kulinernya</a>
+      <a href="tempat_wisata.html" class="btn btn-ghost">Rencanakan Kunjungan</a>
     </div>
   </div>
 </section>
@@ -194,10 +209,10 @@
         <h4>Menu</h4>
         <ul>
           <li><a href="index.html">Ponorogo Hebat</a></li>
-          <li><a href="about.html">Makanan Khas</a></li>
-          <li><a href="projects.html">Tarian Daerah</a></li>
-          <li><a href="skills.html">Lagu Daerah</a></li>
-          <li><a href="contact.html">Tempat Wisata</a></li>
+          <li><a href="makanan_khas.html">Makanan Khas</a></li>
+          <li><a href="tarian_daerah.html">Tarian Daerah</a></li>
+          <li><a href="lagu_daerah.html">Lagu Daerah</a></li>
+          <li><a href="tempat_wisata.html">Tempat Wisata</a></li>
         </ul>
       </div>
       <div>

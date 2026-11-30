@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tarian Daerah Ponorogo â€” Ponorogo Hebat</title>
+  <title>Tarian Daerah Ponorogo — Ponorogo Hebat</title>
   <meta name="description" content="Kenali Reog Ponorogo, tokoh-tokohnya, dan tarian daerah lain dari Bumi Reog.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -24,6 +35,10 @@
       <a href="lagu_daerah.html">Lagu Daerah</a>
       <a href="tempat_wisata.html">Tempat Wisata</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema" aria-pressed="false" title="Ganti tema">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
 </header>
 
@@ -60,19 +75,49 @@
     <div class="sec-head">
       <span class="eyebrow reveal">Tokoh dalam Reog</span>
       <h2 class="reveal d1">Siapa saja yang <span class="accent">tampil</span>?</h2>
-      <p class="reveal d2">Geser ke samping untuk mengenal setiap peran.</p>
+      <p class="reveal d2">Ketuk salah satu tokoh untuk mengenal peran, ciri, dan kisahnya.</p>
     </div>
   </div>
   <div class="container">
     <div class="hscroll">
-      <div class="hcard reveal"><div class="ph"><img src="https://thumbs.dreamstime.com/z/indonesia-jakarta-november-reog-ponorogo-barongan-singa-singo-barong-action-jakarta-november-reog-ponorogo-barongan-345484397.jpg" alt="Singo Barong"><span>Ikon utama</span></div><div><h3>Singo Barong</h3><p>Topeng singa dengan hiasan bulu merak di atasnya. Gerakannya berat, gagah, dan memukau.</p></div></div>
-      <div class="hcard reveal d1"><div class="ph"><img src="https://i.ytimg.com/vi/WqtNkLvNUwE/hqdefault.jpg" alt="Warok"><span>Berwibawa</span></div><div><h3>Warok</h3><p>Tokoh sakti dengan pakaian serba hitam yang melambangkan kekuatan dan keteguhan.</p></div></div>
-      <div class="hcard reveal d2"><div class="ph"><img src="https://media.istockphoto.com/photos/the-largest-jathil-dancer-in-ponorogoindonesia-picture-id1138536339?k=20&m=1138536339&s=612x612&w=0&h=M4GpuT3VDbMIf6Ykdzy61yYchLRfdN53wN_0c39OzTw=" alt="Jathil"><span>Lincah</span></div><div><h3>Jathil</h3><p>Penari penunggang kuda anyaman yang bergerak gemulai namun penuh tenaga.</p></div></div>
-      <div class="hcard reveal d3"><div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Bujang_Ganong_di_lapangan.jpg/500px-Bujang_Ganong_di_lapangan.jpg" alt="Bujang Ganong"><span>Jenaka</span></div><div><h3>Bujang Ganong</h3><p>Patih bertopeng merah dengan gerakan akrobatik yang mengundang tawa dan decak kagum.</p></div></div>
-      <div class="hcard reveal"><div class="ph"><img src="https://i.ytimg.com/vi/VcKO2SwEpjE/maxresdefault.jpg" alt="Prabu Klono Sewandono"><span>Raja</span></div><div><h3>Klono Sewandono</h3><p>Raja yang membawa cambuk pusaka, tokoh penting dalam kisah perjalanan Reog.</p></div></div>
+      <button type="button" class="hcard reveal" data-tokoh="singo" aria-haspopup="dialog">
+        <div class="ph"><img src="https://thumbs.dreamstime.com/z/indonesia-jakarta-november-reog-ponorogo-barongan-singa-singo-barong-action-jakarta-november-reog-ponorogo-barongan-345484397.jpg" alt="Singo Barong"><span>Ikon utama</span></div>
+        <div><h3>Singo Barong</h3><p>Topeng singa dengan hiasan bulu merak di atasnya. Gerakannya berat, gagah, dan memukau.</p></div>
+      </button>
+      <button type="button" class="hcard reveal d1" data-tokoh="warok" aria-haspopup="dialog">
+        <div class="ph"><img src="https://i.ytimg.com/vi/WqtNkLvNUwE/hqdefault.jpg" alt="Warok"><span>Berwibawa</span></div>
+        <div><h3>Warok</h3><p>Tokoh sakti dengan pakaian serba hitam yang melambangkan kekuatan dan keteguhan.</p></div>
+      </button>
+      <button type="button" class="hcard reveal d2" data-tokoh="jathil" aria-haspopup="dialog">
+        <div class="ph"><img src="https://media.istockphoto.com/photos/the-largest-jathil-dancer-in-ponorogoindonesia-picture-id1138536339?k=20&m=1138536339&s=612x612&w=0&h=M4GpuT3VDbMIf6Ykdzy61yYchLRfdN53wN_0c39OzTw=" alt="Jathil"><span>Lincah</span></div>
+        <div><h3>Jathil</h3><p>Penari penunggang kuda anyaman yang bergerak gemulai namun penuh tenaga.</p></div>
+      </button>
+      <button type="button" class="hcard reveal d3" data-tokoh="bujang" aria-haspopup="dialog">
+        <div class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Bujang_Ganong_di_lapangan.jpg/500px-Bujang_Ganong_di_lapangan.jpg" alt="Bujang Ganong"><span>Jenaka</span></div>
+        <div><h3>Bujang Ganong</h3><p>Patih bertopeng merah dengan gerakan akrobatik yang mengundang tawa dan decak kagum.</p></div>
+      </button>
+      <button type="button" class="hcard reveal" data-tokoh="klono" aria-haspopup="dialog">
+        <div class="ph"><img src="https://i.ytimg.com/vi/VcKO2SwEpjE/maxresdefault.jpg" alt="Prabu Klono Sewandono"><span>Raja</span></div>
+        <div><h3>Klono Sewandono</h3><p>Raja yang membawa cambuk pusaka, tokoh penting dalam kisah perjalanan Reog.</p></div>
+      </button>
     </div>
   </div>
 </section>
+
+<!-- ============ POP-UP TOKOH ============ -->
+<div class="modal" id="tokohModal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close aria-label="Tutup">&times;</button>
+    <div class="modal-img"><img id="mImg" src="" alt=""></div>
+    <div class="modal-body">
+      <span class="eyebrow" id="mTag"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <ul class="modal-list" id="mList"></ul>
+    </div>
+  </div>
+</div>
 
 <!-- ============ TARIAN LAIN ============ -->
 <section class="light">
@@ -102,6 +147,26 @@
     </div>
   </div>
 </section>
+
+<!-- ============ VIDEO TARIAN ============ -->
+<section class="dance-video-section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow reveal">Video Pertunjukan</span>
+      <h2 class="reveal d1">Saksikan <span class="accent">Tarian Reog</span></h2>
+    </div>
+    <div class="dance-video reveal d1">
+      <video id="reogVideo" autoplay muted loop playsinline preload="auto">
+        <source src="MANGGALA%20WIYATA%20-%20SMAN%203%20PONOROGO%20-%20FESTIVAL%20NASIONAL%20REOG%20PONOROGO%20(FNRP)%20XXXI%20-%20GREBEG%20SURO%202026.publer.com.mp4" type="video/mp4">
+      </video>
+      <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Nyalakan lagu Reog">
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span id="musicText">Musik: Off</span>
+      </button>
+      <audio id="reogMusic" src="warok_ponorogo.mp3" loop preload="auto"></audio>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">
@@ -126,12 +191,116 @@
         <p>Foto pada website ini masih berupa gambar contoh dan akan diganti dengan dokumentasi asli.</p>
       </div>
     </div>
-    <div class="copy"><span>Â© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
+    <div class="copy"><span>© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
   </div>
 </footer>
 
 <script src="script.js"></script>
+
+<!-- ============ DATA & LOGIKA POP-UP TOKOH ============ -->
+<script>
+(() => {
+  const DATA = {
+    singo: {
+      nama: 'Singo Barong',
+      tag: 'Ikon utama',
+      img: 'https://thumbs.dreamstime.com/z/indonesia-jakarta-november-reog-ponorogo-barongan-singa-singo-barong-action-jakarta-november-reog-ponorogo-barongan-345484397.jpg',
+      desc: 'Singo Barong adalah tokoh paling ikonik dalam Reog Ponorogo. Berwujud singa raksasa dengan hiasan bulu merak yang mengembang di kepalanya, yang disebut Dadak Merak.',
+      fakta: [
+        'Dadak Merak yang dipakai bisa mencapai puluhan kilogram, dan ditopang penari dengan kekuatan gigi serta leher.',
+        'Melambangkan sosok raja hutan yang gagah dan berwibawa.',
+        'Gerakannya berat, mengentak, dan menjadi pusat perhatian sepanjang pertunjukan.'
+      ]
+    },
+    warok: {
+      nama: 'Warok',
+      tag: 'Berwibawa',
+      img: 'https://i.ytimg.com/vi/WqtNkLvNUwE/hqdefault.jpg',
+      desc: 'Warok adalah sosok tetua yang dihormati di Ponorogo. Dalam pertunjukan, Warok tampil dengan busana serba hitam sebagai simbol keteguhan hati dan kekuatan batin.',
+      fakta: [
+        'Dikenal sebagai pelindung masyarakat dan memiliki kemampuan ilmu kebatinan.',
+        'Busana hitam melambangkan kesederhanaan sekaligus keteguhan.',
+        'Tarian Warok menampilkan kegagahan dan kewibawaan seorang pemimpin.'
+      ]
+    },
+    jathil: {
+      nama: 'Jathil',
+      tag: 'Lincah',
+      img: 'https://media.istockphoto.com/photos/the-largest-jathil-dancer-in-ponorogoindonesia-picture-id1138536339?k=20&m=1138536339&s=612x612&w=0&h=M4GpuT3VDbMIf6Ykdzy61yYchLRfdN53wN_0c39OzTw=',
+      desc: 'Jathil adalah penari berkuda dari anyaman bambu yang dihias kain warna-warni. Biasanya dimainkan oleh penari muda dan tampil dalam jumlah banyak.',
+      fakta: [
+        'Menggambarkan prajurit berkuda yang gagah sekaligus lincah.',
+        'Gerakannya dinamis, berpola, dan dipadukan dengan irama gamelan.',
+        'Kuda anyaman menjadi ciri khas yang membedakannya dari penari lain.'
+      ]
+    },
+    bujang: {
+      nama: 'Bujang Ganong',
+      tag: 'Jenaka',
+      img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Bujang_Ganong_di_lapangan.jpg/500px-Bujang_Ganong_di_lapangan.jpg',
+      desc: 'Bujang Ganong adalah patih kerajaan dengan topeng merah berwajah lucu dan mata melotot. Ia menjadi penghibur sekaligus penyeimbang suasana pertunjukan.',
+      fakta: [
+        'Menampilkan gerakan akrobatik dan lincah yang memukau penonton.',
+        'Karakternya jenaka dan sering mengundang tawa.',
+        'Topeng merah dengan ekspresi khas menjadi identitas utamanya.'
+      ]
+    },
+    klono: {
+      nama: 'Klono Sewandono',
+      tag: 'Raja',
+      img: 'https://i.ytimg.com/vi/VcKO2SwEpjE/maxresdefault.jpg',
+      desc: 'Klono Sewandono adalah raja dari Kerajaan Bantarangin yang menjadi tokoh utama dalam kisah Reog. Ia digambarkan membawa cambuk pusaka sebagai lambang kekuasaan.',
+      fakta: [
+        'Kisahnya bercerita tentang perjalanan melamar Dewi Songgolangit, putri dari Kediri.',
+        'Cambuk pusaka menjadi simbol kewibawaan dan kekuasaan seorang raja.',
+        'Tokoh ini menjadi bagian penting dari alur cerita Reog Ponorogo.'
+      ]
+    }
+  };
+
+  const modal = document.getElementById('tokohModal');
+  const mImg = document.getElementById('mImg');
+  const mTag = document.getElementById('mTag');
+  const mTitle = document.getElementById('mTitle');
+  const mDesc = document.getElementById('mDesc');
+  const mList = document.getElementById('mList');
+  const closeBtn = modal.querySelector('.modal-close');
+  let lastFocus = null;
+
+  const openModal = (key) => {
+    const d = DATA[key];
+    if (!d) return;
+    mImg.src = d.img;
+    mImg.alt = d.nama;
+    mTag.textContent = d.tag;
+    mTitle.textContent = d.nama;
+    mDesc.textContent = d.desc;
+    mList.innerHTML = d.fakta.map((f) => `<li>${f}</li>`).join('');
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  };
+
+  const closeModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  };
+
+  document.querySelectorAll('[data-tokoh]').forEach((btn) => {
+    btn.addEventListener('click', () => openModal(btn.dataset.tokoh));
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+})();
+</script>
 </body>
 </html>
-
-

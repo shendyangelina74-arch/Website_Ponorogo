@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ponorogo Hebat â€” Bumi Reog, Jawa Timur</title>
+  <title>Ponorogo Hebat — Bumi Reog, Jawa Timur</title>
   <meta name="description" content="Jelajahi budaya Ponorogo: makanan khas, tarian daerah, lagu daerah, dan tempat wisata di Bumi Reog.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -27,6 +38,10 @@
       <a href="lagu_daerah.html">Lagu Daerah</a>
       <a href="tempat_wisata.html">Tempat Wisata</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema" aria-pressed="false" title="Ganti tema">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
 </header>
 
@@ -35,7 +50,7 @@
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow reveal">Kabupaten Ponorogo Â· Jawa Timur</span>
+      <span class="eyebrow reveal">Kabupaten Ponorogo · Jawa Timur</span>
       <h1 class="reveal d1">Ponorogo <em>Hebat</em></h1>
       <p class="lead reveal d2">Tanah kelahiran Reog yang gagah, kuliner yang menggugah selera, dan alam yang menenangkan. Mari kenali budaya Ponorogo dari dekat.</p>
       <div class="hero-cta reveal d3">
@@ -83,7 +98,7 @@
       <p class="reveal d2">Selain Reog, Ponorogo juga kaya akan tradisi pesantren, kuliner yang khas, dan lanskap telaga serta pegunungan yang indah. Website ini mengajak kamu menyelami semuanya.</p>
       <div class="stats reveal d3">
         <div class="stat"><b data-count="21">0</b><span>Kecamatan</span></div>
-        <div class="stat"><b data-count="1371" data-suffix=" kmÂ²">0</b><span>Luas wilayah (Â±)</span></div>
+        <div class="stat"><b data-count="1371" data-suffix=" km²">0</b><span>Luas wilayah (±)</span></div>
         <div class="stat"><b data-count="5">0</b><span>Pilar budaya</span></div>
       </div>
     </div>
@@ -205,12 +220,10 @@
         <p>Foto pada website ini masih berupa gambar contoh dan akan diganti dengan dokumentasi asli.</p>
       </div>
     </div>
-    <div class="copy"><span>Â© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
+    <div class="copy"><span>© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
   </div>
 </footer>
 
 <script src="script.js"></script>
 </body>
 </html>
-
-

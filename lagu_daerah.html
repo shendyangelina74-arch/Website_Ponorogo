@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lagu Daerah Ponorogo â€” Ponorogo Hebat</title>
+  <title>Lagu Daerah Ponorogo — Ponorogo Hebat</title>
   <meta name="description" content="Dengarkan gending dan lagu daerah yang lekat dengan tradisi Ponorogo dan budaya Jawa.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -24,6 +35,10 @@
       <a href="lagu_daerah.html" class="active">Lagu Daerah</a>
       <a href="tempat_wisata.html">Tempat Wisata</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema" aria-pressed="false" title="Ganti tema">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
 </header>
 
@@ -44,7 +59,7 @@
     <!-- ============ PLAYLIST ============
          Untuk audio asli: isi data-audio="assets/audio/nama-file.mp3" pada setiap .track -->
     <div class="playlist reveal">
-      <div class="pl-head"><h3>Daftar Putar</h3><span>8 lagu Â· contoh</span></div>
+      <div class="pl-head"><h3>Daftar Putar</h3><span>8 lagu · contoh</span></div>
 
       <div class="track" data-audio="warok_ponorogo.mp3">
         <button class="play" aria-label="Putar atau jeda"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
@@ -52,6 +67,8 @@
         <span class="tag">Kajawi</span><span class="dur">03:42</span><span class="bar"></span>
       </div>
     
+
+    </div>
 
     <!-- ============ SISI KANAN ============ -->
     <aside class="side-card reveal d1">
@@ -100,12 +117,10 @@
         <p>Foto pada website ini masih berupa gambar contoh dan akan diganti dengan dokumentasi asli.</p>
       </div>
     </div>
-    <div class="copy"><span>Â© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
+    <div class="copy"><span>© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
   </div>
 </footer>
 
 <script src="script.js"></script>
 </body>
 </html>
-
-

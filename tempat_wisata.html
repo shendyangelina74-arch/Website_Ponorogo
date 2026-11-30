@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tempat Wisata Ponorogo â€” Ponorogo Hebat</title>
+  <title>Tempat Wisata Ponorogo — Ponorogo Hebat</title>
   <meta name="description" content="Daftar tempat wisata Ponorogo: Telaga Ngebel, Air Terjun Pletuk, Masjid Tegalsari, Monumen Reog, dan alun-alun.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -24,6 +35,10 @@
       <a href="lagu_daerah.html">Lagu Daerah</a>
       <a href="tempat_wisata.html" class="active">Tempat Wisata</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema" aria-pressed="false" title="Ganti tema">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
 </header>
 
@@ -97,8 +112,7 @@
 
     <!-- GANTI PETA: tempel kode embed Google Maps di sini -->
     <div class="map-ph reveal">
-      <img src="https://placehold.co/1400x520/12544F/F3EEE3?text=Peta+Ponorogo" alt="Peta Ponorogo">
-      <span>Tempat peta (ganti dengan embed Google Maps)</span>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31618.058524750795!2d111.45256769219336!3d-7.868119947840147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e799f778322e585%3A0xc94781a3df348b92!2sPonorogo%2C%20Kec.%20Ponorogo%2C%20Kabupaten%20Ponorogo%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1795507584629!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
 </section>
@@ -138,12 +152,10 @@
         <p>Foto pada website ini masih berupa gambar contoh dan akan diganti dengan dokumentasi asli.</p>
       </div>
     </div>
-    <div class="copy"><span>Â© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
+    <div class="copy"><span>© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
   </div>
 </footer>
 
 <script src="script.js"></script>
 </body>
 </html>
-
-

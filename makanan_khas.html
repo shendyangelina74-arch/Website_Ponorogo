@@ -3,13 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Makanan Khas Ponorogo â€” Ponorogo Hebat</title>
+  <title>Makanan Khas Ponorogo — Ponorogo Hebat</title>
   <meta name="description" content="Kenali makanan khas Ponorogo: sate, dawet Jabung, pecel, tahu walik, dan jajanan tradisional.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -24,6 +35,10 @@
       <a href="lagu_daerah.html">Lagu Daerah</a>
       <a href="tempat_wisata.html">Tempat Wisata</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema" aria-pressed="false" title="Ganti tema">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
 </header>
 
@@ -54,7 +69,17 @@
         <div class="dish-no">01</div>
         <h2>Sate Ponorogo</h2>
         <p>Sate ayam yang dagingnya diiris kecil dan dibumbui dengan baik, dibakar di atas bara, lalu disajikan dengan bumbu kacang dan sambal. Biasanya dinikmati bersama lontong.</p>
-        <div class="chips"><span class="chip">Ayam</span><span class="chip">Bumbu kacang</span><span class="chip">Lontong</span></div>
+        <div class="dish-actions">
+          <div class="chips"><span class="chip">Ayam</span><span class="chip">Bumbu kacang</span><span class="chip">Lontong</span></div>
+          <label class="dish-category">
+            <span>Kategori</span>
+            <select aria-label="Kategori Sate Ponorogo">
+              <option selected>Makanan Utama</option>
+              <option>Sate Ayam</option>
+              <option>Bumbu Kacang</option>
+            </select>
+          </label>
+        </div>
       </div>
     </article>
 
@@ -65,6 +90,14 @@
         <h2>Dawet Jabung</h2>
         <p>Minuman segar berisi cendol, santan, dan gula merah cair. Cocok diminum siang hari setelah berkeliling kota atau usai berwisata ke telaga.</p>
         <div class="chips"><span class="chip">Cendol</span><span class="chip">Santan</span><span class="chip">Gula merah</span></div>
+        <label class="dish-category">
+          <span>Kategori</span>
+          <select aria-label="Kategori Dawet Jabung">
+            <option selected>Minuman Segar</option>
+            <option>Minuman Tradisional</option>
+            <option>Pelengkap Wisata Kuliner</option>
+          </select>
+        </label>
       </div>
     </article>
 
@@ -74,7 +107,17 @@
         <div class="dish-no">03</div>
         <h2>Pecel Ponorogo</h2>
         <p>Sayuran rebus yang disiram sambal kacang gurih pedas, biasanya dilengkapi rempeyek dan lauk sederhana. Sarapan favorit warga yang mengenyangkan.</p>
-        <div class="chips"><span class="chip">Sayur rebus</span><span class="chip">Sambal kacang</span><span class="chip">Rempeyek</span></div>
+        <div class="dish-actions">
+          <div class="chips"><span class="chip">Sayur rebus</span><span class="chip">Sambal kacang</span><span class="chip">Rempeyek</span></div>
+          <label class="dish-category">
+            <span>Kategori</span>
+            <select aria-label="Kategori Pecel Ponorogo">
+              <option selected>Makanan Utama</option>
+              <option>Sarapan Tradisional</option>
+              <option>Camilan Pelengkap</option>
+            </select>
+          </label>
+        </div>
       </div>
     </article>
 
@@ -84,7 +127,17 @@
         <div class="dish-no">04</div>
         <h2>Tahu Walik</h2>
         <p>Tahu goreng yang dibalik, bagian dalamnya diisi adonan berbumbu lalu digoreng renyah. Camilan hangat yang cocok ditemani teh atau kopi.</p>
-        <div class="chips"><span class="chip">Tahu</span><span class="chip">Gurih</span><span class="chip">Camilan</span></div>
+        <div class="dish-actions">
+          <div class="chips"><span class="chip">Tahu</span><span class="chip">Gurih</span><span class="chip">Camilan</span></div>
+          <label class="dish-category">
+            <span>Kategori</span>
+            <select aria-label="Kategori Tahu Walik">
+              <option selected>Camilan Pelengkap</option>
+              <option>Jajanan Tradisional</option>
+              <option>Makanan Ringan</option>
+            </select>
+          </label>
+        </div>
       </div>
     </article>
   </div>
@@ -145,12 +198,10 @@
         <p>Foto pada website ini masih berupa gambar contoh dan akan diganti dengan dokumentasi asli.</p>
       </div>
     </div>
-    <div class="copy"><span>Â© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
+    <div class="copy"><span>© 2026 Ponorogo Hebat. Dibuat dengan bangga.</span><span>Bumi Reog, Jawa Timur</span></div>
   </div>
 </footer>
 
 <script src="script.js"></script>
 </body>
 </html>
-
-
